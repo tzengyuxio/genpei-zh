@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Build a local web page for exploring the montage ("generic") faces.
 
+DEPRECATED (2026-10-10): superseded by the kaodata website
+(/mob/?d=genpei-dos), whose data is exported by kaodata-re
+(`dekoei.py export genpei-dos`). Kept for reference only.
+
 Generals without a Kaodata portrait get a face composed from Montage.gp
 (head, body) and Haikei.gp (eyes, mouth) parts, picked by the bits of
 their face code (formats.md §10.3):

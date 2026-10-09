@@ -1,9 +1,11 @@
 ---
-status: planned
+status: superseded
 created: 2026-10-07
 ---
 
 # 大眾臉探索器：跨遊戲整合
+
+> **2026-10-10 已移交**：整合已在 kaodata 網站 repo 完成（規劃見該 repo 的 `docs/plan.md`，格式見 `docs/data-format.md`），源平資料改由 kaodata-re 輸出，本工具 `tools/mob_kao_explorer.py` 停用。本文件只留作歷史紀錄。
 
 目前發布版：<https://tzengyuxio.github.io/fc-sangokushi/genpei-mob-kao-explorer.html>（fc-sangokushi repo `docs/`，2026-10-07 手動複製）。
 

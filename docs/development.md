@@ -44,7 +44,7 @@
 | `tools/dosbox/kakai.mouse` | 滑鼠腳本：讀存檔欄 1 → 外交 → 歌會 → 吟歌（約 100 秒） |
 | `tools/textimg.py` | 片頭／片尾文字圖：依 `translation/images.tsv` 重繪 → NPK016 壓縮 → 原位寫回 Opendat/Enddat.gp |
 | `tools/calligraphy_editor.py` | 產生法帖字的排版網頁：片頭 `build/calligraphy-editor.html`（即時顯示壓縮大小）、滅亡畫面 `--target maincmd2`、片尾詩句與卷軸 `--target enddat`（`build/calligraphy-editor-<target>.html`）；調整大小、位置、字距，平均或依欄高百分比分配字距，匯出 `layout.json` |
-| `tools/mob_kao_explorer.py` | 產生 `build/mob-kao-explorer.html`：大眾臉（Montage 組合頭像）探索器，選類型／頭／身／眼／口／背景即時組出 64×80 頭像與頭像碼，列出使用該碼與相同部件的武將（沿用 `dump_gfx.py` 的組法，310 人逐 pixel 相同；需先跑 `dump_data.py`）。發布版放在 fc-sangokushi repo 的 Pages：<https://tzengyuxio.github.io/fc-sangokushi/genpei-mob-kao-explorer.html>（手動複製 `docs/genpei-mob-kao-explorer.html`）；跨遊戲整合規劃見 `docs/backlog/mob-kao-explorer-integration.md` |
+| `tools/mob_kao_explorer.py` | **已停用（2026-10-10）**：大眾臉探索器改由 kaodata 網站（`/mob/?d=genpei-dos`）提供，資料由 kaodata-re 的 `dekoei.py export genpei-dos` 輸出；本工具不再維護，只留作參考。原說明：產生 `build/mob-kao-explorer.html`：大眾臉（Montage 組合頭像）探索器，選類型／頭／身／眼／口／背景即時組出 64×80 頭像與頭像碼，列出使用該碼與相同部件的武將（沿用 `dump_gfx.py` 的組法，310 人逐 pixel 相同；需先跑 `dump_data.py`）。發布版放在 fc-sangokushi repo 的 Pages：<https://tzengyuxio.github.io/fc-sangokushi/genpei-mob-kao-explorer.html>（手動複製 `docs/genpei-mob-kao-explorer.html`）；跨遊戲整合規劃見 `docs/backlog/mob-kao-explorer-integration.md` |
 | `tools/endview.py` | 不必破關就能看片尾：複製 `build/GENPEI` 到暫存目錄，把 Open.exe／Main.exe 換成 13 bytes 的 COM（經 INT 65h 存入勝者種別後以代碼 0 結束），再由原版 Genpei.com 接著執行 End.exe；`genji`／`heike`／`other` 三種結局，`--record 秒數` 錄影（formats.md §5.3） |
 | `tools/saves.py` | Savedata.gp 存檔欄 ↔ `build/saves/*.slot` 快照庫（list/library/export/import/reset） |
 
