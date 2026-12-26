@@ -1,0 +1,32 @@
+{
+  "id": "genpei-zh",
+  "title": "源平合戰",
+  "version": "1.1.0",
+  "credit": "中文化 by 司馬Game",
+  "links": {
+    "site": "https://simagame.me/"
+  },
+  "targets": [
+    {
+      "id": "genpei",
+      "title": "源平合戰",
+      "header": "../posts/header.jpg",
+      "summary": [
+        "支援 KOEI 1994 年 DOS/V 日文版 · 需要自備遊戲檔",
+        "劇情、介面、和歌，以及片頭與結局的書法字"
+      ],
+      "notes": [
+        "遊戲以滑鼠操作。人名、地名、官位保留日文漢字原樣。"
+      ],
+      "probe": "Genpei.com",
+      "originals": ["../game/GENPEI"],
+      "unpack": { "Main.exe": "koei-exe" },
+      "layers": [
+        { "src": "../build/tbh/GENPEI", "dest": "", "exclude": ["Savedata.gp"] },
+        { "src": "genpei-zh.conf", "dest": "simagame" }
+      ],
+      "saves": ["%GAME%/Savedata.gp"],
+      "launch": { "dosbox": "simagame/genpei-zh.conf" }
+    }
+  ]
+}

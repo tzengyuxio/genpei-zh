@@ -46,6 +46,8 @@
 | `tools/calligraphy_editor.py` | 產生法帖字的排版網頁：片頭 `build/calligraphy-editor.html`（即時顯示壓縮大小）、滅亡畫面 `--target maincmd2`、片尾詩句與卷軸 `--target enddat`（`build/calligraphy-editor-<target>.html`）；調整大小、位置、字距，平均或依欄高百分比分配字距，匯出 `layout.json` |
 | `tools/mob_kao_explorer.py` | **已停用（2026-10-10）**：大眾臉探索器改由 kaodata 網站（`/mob/?d=genpei-dos`）提供，資料由 kaodata-re 的 `dekoei.py export genpei-dos` 輸出；本工具不再維護，只留作參考。原說明：產生 `build/mob-kao-explorer.html`：大眾臉（Montage 組合頭像）探索器，選類型／頭／身／眼／口／背景即時組出 64×80 頭像與頭像碼，列出使用該碼與相同部件的武將（沿用 `dump_gfx.py` 的組法，310 人逐 pixel 相同；需先跑 `dump_data.py`）。發布版放在 fc-sangokushi repo 的 Pages：<https://tzengyuxio.github.io/fc-sangokushi/genpei-mob-kao-explorer.html>（手動複製 `docs/genpei-mob-kao-explorer.html`）；跨遊戲整合規劃見 `docs/backlog/mob-kao-explorer-integration.md` |
 | `tools/endview.py` | 不必破關就能看片尾：複製 `build/GENPEI` 到暫存目錄，把 Open.exe／Main.exe 換成 13 bytes 的 COM（經 INT 65h 存入勝者種別後以代碼 0 結束），再由原版 Genpei.com 接著執行 End.exe；`genji`／`heike`／`other` 三種結局，`--record 秒數` 錄影（formats.md §5.3） |
+| `tools/build.sh` | 一鍵從 `game/` 建置中文版到指定的 `build/` 子資料夾（先清空；抽字除外，等於下面的手動步驟） |
+| `tools/tbh.sh` | 照 `tbh/genpei-zh.json` 打包 `build/genpei-zh.tbh` 並檢查；加 `apps` 編出四個版本的修補程式 |
 | `tools/saves.py` | Savedata.gp 存檔欄 ↔ `build/saves/*.slot` 快照庫（list/library/export/import/reset） |
 
 ## 建置與驗證（目前是手動步驟）
@@ -115,6 +117,20 @@ python3 tools/saves.py export N 新快照名            # 欄 N → 快照
 - 選單第 1～4 項大約在 y = 215、240、263、287。
 
 同一份存檔重跑，結果**不一定**相同（吟哪首歌、成敗都會變），要重現特定畫面就另存快照。
+
+## 圖形介面修補程式（`tbh/`，未發布）
+
+用姊妹專案 [tbh-patcher](../../tbh-patcher) 出的安裝兼啟動程式：就地安裝到玩家的 `GENPEI` 資料夾、可還原，並用 DOSBox-X 直接開始玩。
+
+```bash
+tools/tbh.sh          # 乾淨建置 → 打包 build/genpei-zh.tbh → 對原版檢查
+tools/tbh.sh apps     # 同上，再編 build/genpei-zh-v<版號>-{windows,macos}[-lite].{exe,dmg}
+```
+
+- 配方是 `tbh/genpei-zh.json`（版號也在這裡），DOSBox-X 設定是 `tbh/genpei-zh.conf`，裝到玩家遊戲資料夾的 `simagame/`。主圖 `posts/header.jpg` 是遊戲畫面，不進版控。
+- 只寫 9 個檔。`Main.exe` 用 `unpack` 先解壓縮再做差異；`Message.gp` 重新壓縮過，差異比不上原檔，整檔放入。`Savedata.gp` 不寫，安裝與還原前備份。
+- 實測（2026-12-27，v1.1.0，macOS Apple Silicon，用內附的 DOSBox-X）：安裝後與乾淨建置逐檔相同；讀檔、存到空欄（內容與讀入的進度逐 byte 相同）；片頭播 170 秒；源氏結局播完；錄影的音軌有聲音；還原後除了存檔都與原版相同。`End.exe` 寫的是 `A:` 路徑，但只掛 `C:` 也能播結局。
+- 還沒測：喇叭實際聽到的聲音、Windows 上的存讀檔與聲音、平氏與其他勢力的結局、從頭玩到破關。
 
 ## 網頁版（`web/`，尚未部署）
 
@@ -206,12 +222,8 @@ tools/web.sh serve    # 同上，再開 http://localhost:8000/
 
 ## 下一步
 
-1. 實機巡檢：
-   - Message.gp 待確認的參數語序：0-115、0-526～529、3-032 的 `%W1`。
-   - Main.exe 待確認的片段組合：40「結束」、304／305 的攻打通知（266～268 存讀檔句型已確認）。
-   - 未譯的兩筆：246「蛇」、450「受け」。
-   - 片尾的毛筆字：卷軸 Enddat 72～77 已用 `tools/endview.py` 實機確認；68～71 End.exe 不會顯示。
+1. 實機巡檢：未譯的兩筆與待確認的譯文列在 repo 根目錄的 `BACKLOG.md`。
 2. 移植 kami-zh 的 `jis.py`（全 TSV 缺字掃描＋替代建議）與 `consistency.py`（變體混用、同原文多譯、與 glossary 不一致）。
-3. 寫 `install.py`：把上面「建置與驗證」的手動步驟變成一鍵。
+3. 發布圖形介面修補程式（見上面「圖形介面修補程式」）。
 4. 其他含日文的圖（Logo「歴史シミュレーションゲーム」、Mainstl 月名、Maincmd「統治」「行軍」（指令按鈕都是漢字，不翻））視需要再譯。
 5. 發佈：移植 `mkpatch.py`／Go patcher。
